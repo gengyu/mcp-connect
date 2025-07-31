@@ -1,0 +1,37 @@
+# Client Development Requirements
+
+## Overview
+Development of a client application that executes user commands through natural language input.
+
+## Core Requirements
+1. Integration with Large Language Model (LLM) service
+2. Implementation of tools through MCP (Model Context Protocol)
+
+## Key Features
+1. LLM API integration
+2. MCP initialization on startup using configuration file (with default tool set)
+3. Dynamic tool list management for LLM API calls
+4. Tool execution based on LLM response
+5. Iterative LLM calls based on tool execution results
+
+## Technology Stack
+- Node.js
+- NestJS
+- Vue
+- TailwindCSS
+
+## Example Workflow
+User Input: "Search for trending events, write a 10,000-word story, and save it to a file"
+
+Available MCP Tools:
+- browser-use
+- @modelcontextprotocol/server-filesystem
+
+Process Flow:
+1. Submit user request and available MCP tools to LLM
+2. Execute browser-use tool based on LLM response
+3. Retrieve trending events
+4. Submit events and original request to LLM
+5. Execute filesystem operations based on LLM response
+6. Save generated content to file
+7. Return completion status to user
