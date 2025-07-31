@@ -92,7 +92,7 @@ export class McpService implements OnModuleInit {
   async executeTool(toolName: string, parameters: any): Promise<ToolExecutionResult> {
     try {
       // Parse tool name to get client and actual tool name
-      const [clientName, actualToolName] = toolName.split('_', 2);
+      const [clientName, ...actualToolName] = toolName.split('_');
       const client = this.clients.get(clientName);
 
       if (!client) {
@@ -103,7 +103,7 @@ export class McpService implements OnModuleInit {
       }
 
       const result = await client.callTool({
-        name: actualToolName,
+        name: actualToolName.join('_'),
         arguments: parameters,
       });
 
