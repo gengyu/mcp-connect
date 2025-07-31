@@ -156,3 +156,5 @@ coverage/
 # OS
 .DS_Store
 Thumbs.db
+.idea
+.trae

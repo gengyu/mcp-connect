@@ -1,9 +1,0 @@
-{
-  "env": {
-    "NODE_ENV": "production"
-  },
-  "config": {
-    "port": 3000,
-    "host": "localhost"
-  }
-}
